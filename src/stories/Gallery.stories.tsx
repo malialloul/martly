@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { showcase } from '@/stories/argTypes';
 import { Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import { useState, type ReactNode } from 'react';
 import {
@@ -118,7 +119,7 @@ function MartlyGallery() {
   );
 }
 
-const meta = { title: 'Galleries', component: UIGallery, tags: ['!autodocs'] } satisfies Meta<typeof UIGallery>;
+const meta = { title: 'Galleries', component: UIGallery, parameters: { controls: { disable: true } }, tags: ['!autodocs'] } satisfies Meta<typeof UIGallery>;
 export default meta;
 export const AllUIComponents: StoryObj<typeof meta> = { name: 'All UI components' };
-export const AllMartlyComponents: StoryObj<typeof meta> = { name: 'All Martly components', render: () => <MartlyGallery /> };
+export const AllMartlyComponents: StoryObj<typeof meta> = { name: 'All Martly components', parameters: showcase, render: () => <MartlyGallery /> };

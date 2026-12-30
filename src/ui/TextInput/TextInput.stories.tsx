@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack } from '@mantine/core';
 import { useState } from 'react';
-import { iconArg, radiusArg, sizeArg } from '@/stories/argTypes';
+import { iconArg, radiusArg, sizeArg, showcase } from '@/stories/argTypes';
 import { Textarea } from '../Textarea/Textarea';
 import { TextInput } from './TextInput';
 
 const meta = {
-  title: 'UI/TextInput & Textarea',
+  title: 'UI/TextInput',
   component: TextInput,
   args: { label: 'Offer name', hint: 'Shown on the offer card.', placeholder: 'e.g. Breakfast bundle', error: '', required: true, disabled: false, readOnly: false,
     type: 'text', size: 'md', radius: 'md', variant: 'default', leftIcon: undefined, maxLength: 20, showCount: true, clearable: false, loading: false },
@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const WithError: Story = { args: { error: 'Add a name for the offer.' } };
 export const Examples: Story = {
-  render: function R() {
+  parameters: showcase, render: function R() {
     const [q, setQ] = useState('manakish'), [t, setT] = useState('');
     return (
       <Stack maw={420}>

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack } from '@mantine/core';
 import { useState } from 'react';
-import { iconArg, radiusArg, sizeArg } from '@/stories/argTypes';
+import { iconArg, radiusArg, sizeArg, showcase } from '@/stories/argTypes';
 import { Select } from './Select';
 
 const CITIES = ['Saksakiyeh', 'Saida', 'Nabatieh', 'Ghaziyeh', 'Sarafand', 'Adloun', 'Tyre', 'Beirut'];
@@ -22,7 +22,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const Multiple: Story = { args: { label: 'Cities', multiple: true, maxValues: 3, hint: 'Up to 3' } };
 export const Examples: Story = {
-  render: function R() {
+  parameters: showcase, render: function R() {
     const [a, setA] = useState<string | null>('USD'), [g, setG] = useState<string | null>(null);
     return (
       <Stack maw={420}>

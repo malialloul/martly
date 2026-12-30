@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Group, Text } from '@mantine/core';
 import { useState } from 'react';
-import { placements } from '@/stories/argTypes';
+import { placements, showcase } from '@/stories/argTypes';
 import { Button } from '../Button/Button';
 import { Chip } from '../Chip/Chip';
 import { IconButton } from '../IconButton/IconButton';
@@ -37,7 +37,7 @@ function Multi() {
   );
 }
 export const Selection: Story = {
-  render: () => (
+  parameters: showcase, render: () => (
     <Group gap="lg">
       <Single /><Multi />
       <Menu position="bottom-end" target={<span><IconButton icon="more" label="More" variant="subtle" withTooltip={false} /></span>}

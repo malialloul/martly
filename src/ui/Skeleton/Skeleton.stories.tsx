@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { showcase } from '@/stories/argTypes';
 import { Group } from '@mantine/core';
 import { Card } from '../Card/Card';
 import { Skeleton } from './Skeleton';
@@ -13,7 +14,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const LoadingPost: Story = {
-  render: () => (
+  parameters: showcase, render: () => (
     <div style={{ maxWidth: 480 }}><Card>
       <Group wrap="nowrap" mb="md"><Skeleton variant="circle" width={40} /><div style={{ flex: 1 }}><Skeleton lines={2} /></div></Group>
       <Skeleton variant="rect" height={180} /><div style={{ marginTop: 12 }}><Skeleton lines={2} /></div>

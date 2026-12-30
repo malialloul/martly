@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Text } from '@mantine/core';
 import { useState } from 'react';
-import { radiusArg, sizeArg } from '@/stories/argTypes';
+import { radiusArg, sizeArg, showcase } from '@/stories/argTypes';
 import { DatePicker } from './DatePicker';
 
 const meta = {
@@ -20,9 +20,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
-export const EndBeforeStart: Story = { args: { futureOnly: false }, render: () => <div style={{ maxWidth: 560 }}><DatePicker mode="datetimeRange" futureOnly={false} value={['2027-01-05 18:00:00', '2027-01-05 17:00:00']} onChange={() => {}} /></div> };
+export const EndBeforeStart: Story = { args: { futureOnly: false }, parameters: showcase, render: () => <div style={{ maxWidth: 560 }}><DatePicker mode="datetimeRange" futureOnly={false} value={['2027-01-05 18:00:00', '2027-01-05 17:00:00']} onChange={() => {}} /></div> };
 export const AllModes: Story = {
-  render: function R() {
+  parameters: showcase, render: function R() {
     const [a, setA] = useState<string | null>(null), [b, setB] = useState<string | null>(null), [c, setC] = useState(''), [d, setD] = useState<[string | null, string | null]>([null, null]);
     return (
       <Stack maw={420}>

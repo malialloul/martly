@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { showcase } from '@/stories/argTypes';
 import { useState } from 'react';
 import { Stack } from '@mantine/core';
 import { RichEditor, RichText, RICH_TOOLS } from './RichEditor';
@@ -28,4 +29,4 @@ export const ToolbarAtBottom: S = { args: { toolbarPosition: 'bottom', variant: 
 export const WithError: S = { args: { error: 'Write a short description, at least 10 characters.', defaultValue: 'Hi' } };
 export const Disabled: S = { args: { disabled: true, defaultValue: sample } };
 export const Arabic: S = { args: { label: 'الوصف', hint: 'ما هي الوظيفة، ماذا تقدّم، ومن تبحث عنه.', placeholder: 'اكتب التفاصيل هنا…', toolLabels: { bold: 'عريض', italic: 'مائل', bulletList: 'قائمة نقطية', orderedList: 'قائمة مرقّمة' }, defaultValue: '<p>انضم إلى فريق الساحة.</p><ol><li>تحضير القهوة</li><li>خدمة الطاولات</li></ol>' } };
-export const Display: StoryObj<typeof RichText> = { render: () => <Stack><RichText html={sample} /><b>Clamped to 2 lines</b><RichText html={sample} lines={2} /></Stack> };
+export const Display: StoryObj<typeof RichText> = { parameters: showcase, render: () => <Stack><RichText html={sample} /><b>Clamped to 2 lines</b><RichText html={sample} lines={2} /></Stack> };

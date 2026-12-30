@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Group } from '@mantine/core';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
-import { colorArg, radiusArg, sizeArg } from '@/stories/argTypes';
+import { colorArg, radiusArg, sizeArg, showcase } from '@/stories/argTypes';
 import { ICONS } from '../Icon/Icon';
 import { IconButton } from './IconButton';
 
@@ -18,7 +18,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 function Toggle() { const [on, setOn] = useState(false); return <IconButton icon="bookmark" label={on ? 'Saved' : 'Save'} pressed={on} onClick={() => setOn(!on)} />; }
 export const Examples: Story = {
-  render: () => (
+  parameters: showcase, render: () => (
     <Group>
       <IconButton icon="bell" label="Notifications" count={3} />
       <IconButton icon="cart" label="Basket" count={120} variant="light" />

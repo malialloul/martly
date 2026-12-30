@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Group, Stack } from '@mantine/core';
 import { UI_COLORS } from '../color';
-import { colorArg, iconArg, radiusArg, sizeArg } from '@/stories/argTypes';
+import { colorArg, iconArg, radiusArg, sizeArg, showcase } from '@/stories/argTypes';
 import { Badge } from './Badge';
 
 const VARIANTS = ['light', 'filled', 'outline', 'dot', 'default'] as const;
@@ -15,5 +15,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const AllVariants: Story = {
-  render: () => <Stack gap="xs">{VARIANTS.map(v => <Group key={v} gap={6}>{UI_COLORS.map(c => <Badge key={c} variant={v} color={c}>{c}</Badge>)}</Group>)}</Stack>,
+  parameters: showcase, render: () => <Stack gap="xs">{VARIANTS.map(v => <Group key={v} gap={6}>{UI_COLORS.map(c => <Badge key={c} variant={v} color={c}>{c}</Badge>)}</Group>)}</Stack>,
 };

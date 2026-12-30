@@ -40,6 +40,6 @@ function Tokens() {
   );
 }
 
-const meta = { title: 'Foundations/Tokens', component: Tokens } satisfies Meta<typeof Tokens>;
+const meta = { title: 'Foundations/Tokens', component: Tokens, parameters: { controls: { disable: true } } } satisfies Meta<typeof Tokens>;
 export default meta;
 export const All: StoryObj<typeof meta> = {};

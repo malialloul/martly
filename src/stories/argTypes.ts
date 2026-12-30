@@ -8,3 +8,5 @@ export const sizeArg = { control: 'inline-radio', options: UI_SIZES } as const;
 export const radiusArg = { control: 'inline-radio', options: UI_RADII } as const;
 export const iconArg = { control: 'select', options: icons } as const;
 export const placements = ['top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left', 'left-start', 'left-end', 'right', 'right-start', 'right-end'];
+/** For example stories that don't read the Controls: hides the panel so it never shows another component's props */
+export const showcase = { controls: { disable: true } } as const;

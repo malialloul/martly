@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { showcase } from '@/stories/argTypes';
 import { SimpleGrid } from '@mantine/core';
 import { fn } from 'storybook/test';
 import { OfferCard } from './OfferCard';
@@ -17,7 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const EveryTypeAndStatus: Story = {
-  render: () => (
+  parameters: showcase, render: () => (
     <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} maw={960}>
       <OfferCard kind="item" title={{ en: 'Coffee hour', ar: 'ساعة القهوة' }} business="Al-Saha Café" detail={{ en: '−20% cappuccino', ar: 'خصم 20% كابتشينو' }} start={NOW - HR} end={NOW + 2 * HR} onOpen={() => {}} />
       <OfferCard kind="threshold" title={{ en: 'Spend more, save more', ar: 'وفّر أكثر' }} business="Nour Fashion" detail={{ en: '−5% on orders from 50 USD', ar: 'خصم 5% من 50 دولار' }} start={NOW - 4 * HR} end={NOW + 40 * HR} onOpen={() => {}} />

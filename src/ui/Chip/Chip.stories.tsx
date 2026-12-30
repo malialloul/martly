@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Group, Stack, Text } from '@mantine/core';
 import { useState } from 'react';
-import { colorArg, iconArg, sizeArg } from '@/stories/argTypes';
+import { colorArg, iconArg, sizeArg, showcase } from '@/stories/argTypes';
 import { Chip } from './Chip';
 
 const meta = {
@@ -24,7 +24,7 @@ function SingleGroup() {
   return <Group gap={8}>{['all', 'live', 'scheduled', 'ended'].map(x => <Chip key={x} active={v === x} onClick={() => setV(x)}>{x}</Chip>)}</Group>;
 }
 export const Examples: Story = {
-  render: () => (
+  parameters: showcase, render: () => (
     <Stack>
       <Group gap={8}><Chip active>Active</Chip><Chip>Subtle</Chip><Chip variant="outline">Outline</Chip><Chip variant="light">Light</Chip><Chip disabled>Disabled</Chip></Group>
       <Group gap={8}><Chip icon="filter" count={2} active>Filters</Chip><Chip icon="sliders" withCaret>Best match</Chip><Chip icon="cal" withCaret active>Event: Workshop</Chip><Chip color="offer" active icon="flame">Offers</Chip></Group>

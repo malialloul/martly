@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { showcase } from '@/stories/argTypes';
 import { SimpleGrid, Text } from '@mantine/core';
 import { useState } from 'react';
 import { TextInput } from '../TextInput/TextInput';
@@ -13,7 +14,7 @@ const meta = {
 export default meta;
 export const Playground: StoryObj<typeof meta> = {};
 export const AllIcons: StoryObj<typeof meta> = {
-  render: function R() {
+  parameters: showcase, render: function R() {
     const [q, setQ] = useState('');
     const names = (Object.keys(ICONS) as (keyof typeof ICONS)[]).filter(n => n.includes(q.toLowerCase()));
     return (

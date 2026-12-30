@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SimpleGrid, Text } from '@mantine/core';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
-import { radiusArg } from '@/stories/argTypes';
+import { radiusArg, showcase } from '@/stories/argTypes';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { Card } from './Card';
@@ -31,9 +31,9 @@ function Selectable() {
     </SimpleGrid>
   );
 }
-export const Clickable: Story = { render: () => <Selectable /> };
+export const Clickable: Story = { parameters: showcase, render: () => <Selectable /> };
 export const WithImage: Story = {
-  render: () => (
+  parameters: showcase, render: () => (
     <div style={{ maxWidth: 320 }}>
       <Card padding="md" onClick={fn()} image={<div style={{ height: 140, background: 'var(--tone-3)' }} />} title="Al-Saha Café" subtitle="Café · Saksakiyeh"><Text size="sm">Media on top, edge to edge.</Text></Card>
     </div>

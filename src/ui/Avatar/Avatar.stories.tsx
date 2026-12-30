@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Group, Stack } from '@mantine/core';
-import { radiusArg } from '@/stories/argTypes';
+import { radiusArg, showcase } from '@/stories/argTypes';
 import { Avatar, AvatarGroup } from './Avatar';
 
 const meta = {
@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 const P = ['Mohammad Alloul', 'Rima Khalil', 'Hassan Saad', 'Zeinab Hamdan', 'Nadim Fares', 'Joelle Abboud', 'Ali Kanso'].map((name, i) => ({ name, tone: ((i % 5) + 1) as 1 }));
 export const SizesTonesGroup: Story = {
-  render: () => (
+  parameters: showcase, render: () => (
     <Stack>
       <Group>{(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((s, i) => <Avatar key={s} name="Nour Fashion" size={s} tone={((i % 5) + 1) as 1} />)}</Group>
       <Group><Avatar name="Square shop" radius="md" size="lg" tone={3} /><Avatar name="Online now" status="online" size="lg" tone={2} /><Avatar name="مقهى الساحة" size="lg" tone={4} /></Group>

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Group, Stack, Text } from '@mantine/core';
 import { useState } from 'react';
-import { radiusArg } from '@/stories/argTypes';
+import { radiusArg, showcase } from '@/stories/argTypes';
 import { Button } from '../Button/Button';
 import { TextInput } from '../TextInput/TextInput';
 import { toast } from '../Toast/toast';
@@ -44,7 +44,7 @@ function AllPositions() {
     </>
   );
 }
-export const Positions: Story = { render: () => <AllPositions /> };
+export const Positions: Story = { parameters: showcase, render: () => <AllPositions /> };
 
 function Confirm({ tone }: { tone: 'primary' | 'danger' }) {
   const [open, setOpen] = useState(false);
@@ -56,4 +56,4 @@ function Confirm({ tone }: { tone: 'primary' | 'danger' }) {
     </>
   );
 }
-export const ConfirmDialogs: Story = { render: () => <Group><Confirm tone="danger" /><Confirm tone="primary" /></Group> };
+export const ConfirmDialogs: Story = { parameters: showcase, render: () => <Group><Confirm tone="danger" /><Confirm tone="primary" /></Group> };
