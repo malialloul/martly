@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Martly UI
+
+The Martly components, rebuilt in **React + TypeScript** on **Mantine**, with **CSS Modules** and the Martly **CSS variables** (no Tailwind).
+
+- **Toolbar:** switch **Theme** (light / dark) and **Language** (English LTR / العربية RTL) at the top. Every story follows them.
+- **Controls:** each story has a Controls panel; change the props and the component updates.
+- **Two layers:**
+  - **UI** — the general components (Button, Chip, Card, Popup, Menu, Select, TextInput, DatePicker, Tabs, Avatar, Skeleton…). Every look is a prop: variant, colour, size, radius, position, error, icons.
+  - **Martly** — Martly's own pieces (filters, offer card, post card, event, poll, who's coming, post type picker). They're built **only** from the UI components, passing props to get the Martly design.
+- **Galleries:** "All UI components" and "All Martly components" show everything on one page, all working.
+
+## How the styling works
+
+1. `src/theme/tokens.css` holds the Martly tokens (`--bg-surface`, `--accent-primary`, `--btn-*`, `--chip-*` …) for light and dark.
+2. `src/theme/theme.ts` maps Mantine's own colours to those tokens, so Mantine components and ours change together.
+3. Each component customises its Mantine base through props and a `.module.css` file that sets Mantine's CSS variables (`--button-bg`, `--badge-color` …) from the tokens.
+
+## Run it
+
+```bash
+pnpm install
+pnpm storybook        # http://localhost:6006
+pnpm dev              # the demo app
+pnpm build-storybook  # static Storybook in storybook-static/
+```
